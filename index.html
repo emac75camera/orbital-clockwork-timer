@@ -14,8 +14,8 @@ function el(name,attrs,parent){let e=document.createElementNS(NS,name);for(let k
 for(let i=0;i<120;i++){let a=i*Math.PI/60, r=208, len=i%10===0?7:i%5===0?4:2;el('line',{x1:250+Math.sin(a)*r,y1:250-Math.cos(a)*r,x2:250+Math.sin(a)*(r+len),y2:250-Math.cos(a)*(r+len),stroke:'#bda77f','stroke-opacity':i%5===0?.65:.28,'stroke-width':1},$('ticks'))}
 // Common module (4 units) makes each ring and pinion share circular tooth pitch.
 // Tooth contours are simplified trapezoids, not manufactured involutes.
-const rollingGears=[{R:200,r:36,N:100,n:18,start:-2.45},{R:168,r:28,N:84,n:14,start:.48},{R:136,r:20,N:68,n:10,start:2.35}];
-function rollingPosition(g,activeMs){const spin=2*Math.PI*activeMs/60000;const theta=g.start-g.r/(g.R-g.r)*spin;return {spin,theta,x:250+(g.R-g.r)*Math.cos(theta),y:250+(g.R-g.r)*Math.sin(theta)}}
+const rollingGears=[{R:200,r:36,N:100,n:18,start:-2.45},{R:168,r:28,N:84,n:14,start:.48,direction:-1},{R:136,r:20,N:68,n:10,start:2.35}];
+function rollingPosition(g,activeMs){const spin=(g.direction||1)*2*Math.PI*activeMs/60000;const theta=g.start-g.r/(g.R-g.r)*spin;return {spin,theta,x:250+(g.R-g.r)*Math.cos(theta),y:250+(g.R-g.r)*Math.sin(theta)}}
 function points(cx,cy,teeth,rbase,rtip,phase=0){let out=[];for(let i=0;i<teeth;i++){for(const [f,r] of [[-.5,rbase],[-.31,rbase],[-.19,rtip],[.19,rtip],[.31,rbase]]){let a=phase+2*Math.PI*(i+f)/teeth;out.push(`${cx+Math.cos(a)*r},${cy+Math.sin(a)*r}`)}}return out}
 for(const g of rollingGears){
  // Inward teeth: a gap is centered at the initial contact angle. Module and
