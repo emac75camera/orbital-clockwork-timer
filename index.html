@@ -4,7 +4,7 @@
 .center,.track,.elapsed{transition:background 1.2s,border-color 1.2s,stroke 1.2s,box-shadow 1.2s}.overtime .center{animation:eclipsePulse 1.3s ease-out;background:radial-gradient(circle,#382116,#160e0c 85%);border-color:#efad65;box-shadow:0 0 35px #e8944b55,inset 0 0 35px #0009}.overtime .elapsed{stroke:#ef9850}.overtime .eyebrow{color:#f3bb7b}.overtime .time{color:#ffdfb2}@keyframes eclipsePulse{0%{box-shadow:0 0 0 #e8944b00}40%{box-shadow:0 0 55px #f2a66099}100%{box-shadow:0 0 35px #e8944b55}}@media(prefers-reduced-motion:reduce){.center,.track,.elapsed{transition:none}.overtime .center{animation:none}}
 @media(max-width:480px){.shell{padding:24px 18px 36px}header{font-size:.6rem}h1{margin-top:20px}.legend{margin-bottom:18px}.field input{width:72px}.center{inset:29%}.small{margin-top:5px}.instrument{margin-top:12px}}
 .instrument.has-3d{transform:none;filter:none}.instrument.has-3d canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.instrument.has-3d svg{position:absolute;inset:0;pointer-events:none;transform:translateY(8%) scaleY(.66);transform-origin:center}.instrument.has-3d svg > :not(.track):not(.elapsed):not(#marker){visibility:hidden}.instrument.has-3d .center{inset:33%;background:radial-gradient(circle,#0a161c,#060c12 88%);z-index:1}.overtime .instrument.has-3d .center{background:radial-gradient(circle,#382116,#160e0c 85%);border-color:#efad65;box-shadow:0 0 35px #e8944b55,inset 0 0 35px #0009}.instrument.has-3d .time{font-size:clamp(1.7rem,7vw,3.4rem)}.instrument.has-3d .small{font-size:clamp(.52rem,1.4vw,.65rem)}
-.instrument.has-3d svg{visibility:hidden}.instrument.has-3d .center{position:absolute;inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;box-shadow:none}
+body{background:radial-gradient(ellipse at 50% 34%,#1a353b 0%,#0b1921 45%,#050b12 90%)}.instrument:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 38% 9% at 51% 86%,#000b,transparent 78%),radial-gradient(ellipse 43% 45% at 50% 49%,#49b1b41c,transparent 80%),radial-gradient(circle at 17% 31%,#8bc8c455 0 1px,transparent 1.6px),radial-gradient(circle at 82% 27%,#b5ccc344 0 1px,transparent 1.6px),radial-gradient(circle at 13% 60%,#9cd9d133 0 1px,transparent 1.6px),radial-gradient(circle at 84% 61%,#d2e5db33 0 1px,transparent 1.6px);pointer-events:none}.instrument.has-3d svg{visibility:hidden}.instrument.has-3d .center{position:absolute;inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;box-shadow:none}
 </style><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -43,11 +43,11 @@ $('settings').addEventListener('submit',e=>{e.preventDefault();let h=+$('hours')
 try {
  const host=document.querySelector('.instrument');
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.94;
  const canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');host.prepend(canvas);
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,1,2500);camera.position.set(340,65,865);camera.lookAt(0,-5,-30);
- scene.add(new THREE.HemisphereLight(0xc8f7f4,0x3b2415,2.1));let key=new THREE.DirectionalLight(0xffd79d,3.2);key.position.set(-180,-240,390);scene.add(key);let rim=new THREE.DirectionalLight(0x78d8d1,1.7);rim.position.set(200,250,100);scene.add(rim);
- const brass=new THREE.MeshStandardMaterial({color:0xb88a52,metalness:.72,roughness:.34});const dark=new THREE.MeshStandardMaterial({color:0x1a3436,metalness:.7,roughness:.38});const bright=new THREE.MeshStandardMaterial({color:0xe9c18b,metalness:.7,roughness:.28});
+ scene.add(new THREE.HemisphereLight(0xaccbd0,0x251a14,1.05));let key=new THREE.DirectionalLight(0xffd9ab,2.25);key.position.set(-180,-240,390);scene.add(key);let rim=new THREE.DirectionalLight(0x8cc6c6,1.15);rim.position.set(200,250,100);scene.add(rim);
+ const brass=new THREE.MeshStandardMaterial({color:0x896a4b,metalness:.74,roughness:.43});const dark=new THREE.MeshStandardMaterial({color:0x1a3436,metalness:.7,roughness:.38});const bright=new THREE.MeshStandardMaterial({color:0xb59a76,metalness:.78,roughness:.34});
  const plateGeo=new THREE.CylinderGeometry(228,228,150,128);const plate=new THREE.Mesh(plateGeo,dark);plate.rotation.x=Math.PI/2;plate.position.z=-130;scene.add(plate);
  // Two low feet and a connecting plinth support a vertical instrument.
  const standMat=new THREE.MeshStandardMaterial({color:0x182b2e,metalness:.72,roughness:.32});
@@ -60,11 +60,15 @@ try {
   // Each track/pinion pair has its own Z plane; their thicknesses have clearance.
   const z=-43+i*20;
   let ring=new THREE.Shape();ring.absarc(0,0,g.R+8,0,Math.PI*2,false);let hole=new THREE.Path();poly(hole,vertices(g.N,g.R+2,g.R-1.8,-g.start+Math.PI/g.N).reverse());ring.holes.push(hole);
-  let rm=new THREE.Mesh(new THREE.ExtrudeGeometry(ring,{depth:8,bevelEnabled:false,curveSegments:120}),brass);rm.position.z=z;scene.add(rm);
+  let rm=new THREE.Mesh(new THREE.ExtrudeGeometry(ring,{depth:8,bevelEnabled:true,bevelThickness:.65,bevelSize:.5,bevelSegments:2,curveSegments:120}),brass);rm.position.z=z;scene.add(rm);
   let shape=new THREE.Shape();poly(shape,vertices(g.n,g.r-2,g.r+1.8));for(let k=0;k<6;k++){let h=new THREE.Path(),a=k*Math.PI/3;h.absarc(Math.cos(a)*g.r*.57,Math.sin(a)*g.r*.57,Math.max(2,g.r*.105),0,Math.PI*2,true);shape.holes.push(h)}
   let wheel=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:8,bevelEnabled:true,bevelThickness:.7,bevelSize:.6,bevelSegments:1,curveSegments:10}),brass);wheel.position.z=z;scene.add(wheel);wheels.push(wheel);
   let hub=new THREE.Mesh(new THREE.CylinderGeometry(g.r*.16,g.r*.16,10,24),bright);hub.rotation.x=Math.PI/2;hub.position.z=4;wheel.add(hub);
  });
+ // Fine engraved instrument graduations, fixed in the plane of the clock face.
+ const engraving=new THREE.LineBasicMaterial({color:0x76938c,transparent:true,opacity:.43});
+ for(let radius of [111,132,156,183,200]) {let points=[];for(let j=0;j<=160;j++){let a=j*Math.PI*2/160;points.push(new THREE.Vector3(radius*Math.cos(a),radius*Math.sin(a),-54))}scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),engraving))}
+ let marks=[];for(let j=0;j<120;j++){let a=j*Math.PI*2/120,outer=205,inner=j%10===0?196:j%5===0?199:202;marks.push(new THREE.Vector3(inner*Math.cos(a),inner*Math.sin(a),-53),new THREE.Vector3(outer*Math.cos(a),outer*Math.sin(a),-53))}scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(marks),engraving));
  // Concentric luminous inlay and a solid central housing.
  for(let r of [210,217]){let t=new THREE.Mesh(new THREE.TorusGeometry(r,1.2,8,160),bright);t.position.z=-51;scene.add(t)}
  let core=new THREE.Mesh(new THREE.CylinderGeometry(93,93,24,96),dark);core.rotation.x=Math.PI/2;core.position.z=7;scene.add(core);
